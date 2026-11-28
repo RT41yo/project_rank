@@ -1,0 +1,57 @@
+{
+  "protocol_id": "vit_cifar10_adamw_v1",
+  "model_spec": {
+    "type": "vit_tiny_cifar",
+    "image_size": 32,
+    "patch_size": 4,
+    "embed_dim": 192,
+    "depth": 12,
+    "num_heads": 3,
+    "num_classes": 10
+  },
+  "seed": 1,
+  "dataset": "cifar10",
+  "data_dir": "data",
+  "output_dir": "results/vit/p060_grid_seed1/p060_random_arch1006_scratch_seed1",
+  "num_classes": 10,
+  "val_size": 5000,
+  "batch_size": 128,
+  "num_workers": 4,
+  "epochs": 160,
+  "rank_checkpoint_epochs": [],
+  "optimizer": "adamw",
+  "learning_rate": 0.0003,
+  "weight_decay": 0.05,
+  "adam_betas": [
+    0.9,
+    0.999
+  ],
+  "adam_eps": 1e-08,
+  "exclude_bias_norm_tokens_from_weight_decay": true,
+  "scheduler": "cosine",
+  "warmup_epochs": 5,
+  "warmup_start_factor": 0.01,
+  "amp": true,
+  "device": "cuda",
+  "inner_widths": [
+    124,
+    124,
+    248,
+    638,
+    258,
+    158,
+    54,
+    312,
+    10,
+    558,
+    416,
+    744
+  ],
+  "experiment": {
+    "family": "vit_scratch_grid",
+    "budget": "p060",
+    "mode": "scratch",
+    "width_rule": "random",
+    "architecture_seed": 1006
+  }
+}

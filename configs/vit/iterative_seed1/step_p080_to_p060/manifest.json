@@ -1,0 +1,196 @@
+{
+  "schema": "vit_iterative_step_v1",
+  "result_root": "results/vit/iterative_seed1/step_p080_to_p060",
+  "test_policy": "validation_only",
+  "protocol_id": "vit_cifar10_adamw_v1",
+  "train_seed": 1,
+  "model_spec": {
+    "type": "vit_tiny_cifar",
+    "image_size": 32,
+    "patch_size": 4,
+    "embed_dim": 192,
+    "depth": 12,
+    "num_heads": 3,
+    "num_classes": 10
+  },
+  "source_checkpoint": "results/vit/baseline_adamw_pilot_seed1/best.pt",
+  "source_sha256": "c0a419bd46ba3bdc0321f18f0e3bd2ee426a549b487e3f65fa72f52319098946",
+  "source_validation_accuracy": 0.8276,
+  "calibration_samples": 5000,
+  "source_config": "configs/vit/baseline_adamw_pilot.json",
+  "source_config_sha256": "ae43e658d28147d69ae93c6cdde32e384c53f81c688a4bc3cb334113168acad1",
+  "fine_tune_epochs": 30,
+  "fine_tune_lr_ratio": 0.1,
+  "fine_tune_warmup_epochs": 5,
+  "validation_samples": 5000,
+  "source_budget": "p080",
+  "budget": "p060",
+  "criterion": "erank_per_image",
+  "full_parameters": 5362762,
+  "requested_parameters": 3217657,
+  "inner_widths": [
+    282,
+    306,
+    306,
+    300,
+    316,
+    318,
+    314,
+    314,
+    312,
+    302,
+    296,
+    278
+  ],
+  "parent_scratch": {
+    "name": "p080_erank_per_image_scratch_seed1",
+    "mode": "scratch",
+    "config": "configs/vit/p080_grid_seed1/p080_erank_per_image_scratch_seed1.json",
+    "config_sha256": "502e602f9aa70c7f155677f3e211f68723d73880a196e1236aca73dce41443cb",
+    "result_dir": "results/vit/p080_grid_seed1/p080_erank_per_image_scratch_seed1",
+    "epochs": 160,
+    "inner_widths": [
+      502,
+      538,
+      546,
+      556,
+      562,
+      548,
+      554,
+      550,
+      534,
+      530,
+      518,
+      492
+    ],
+    "parameters": 4290152,
+    "macs_per_image": 295569024,
+    "aliases": [
+      {
+        "method": "erank_per_image",
+        "architecture_seed": null
+      }
+    ],
+    "reused_from_stage_d": false,
+    "initial_checkpoint": null,
+    "initial_validation": null,
+    "best_sha256": "11b7d0fca00253b4df5bf448450d30b40779432c7bc91db29263d35704abcf0c"
+  },
+  "one_shot_scratch": {
+    "name": "p060_erank_per_image_scratch_seed1",
+    "mode": "scratch",
+    "config": "configs/vit/p060_stage_d_seed1/p060_erank_per_image_scratch_seed1.json",
+    "config_sha256": "0407ad16c94fe6e4ff7bcc7d98891441b8dd3df5b1c7d97af1e2bb155139b527",
+    "result_dir": "results/vit/p060_stage_d_seed1/p060_erank_per_image_scratch_seed1",
+    "epochs": 160,
+    "inner_widths": [
+      284,
+      306,
+      310,
+      314,
+      318,
+      310,
+      314,
+      312,
+      302,
+      300,
+      294,
+      280
+    ],
+    "parameters": 3217542,
+    "macs_per_image": 226030464,
+    "aliases": [
+      {
+        "method": "erank_per_image",
+        "architecture_seed": null
+      }
+    ],
+    "reused_from_stage_d": true,
+    "reused_best_sha256": "3fc9c1c1c5ff8ac3a260db2108b7054effa5b779f0f9dc906e6b0b7273ecc193",
+    "initial_checkpoint": null,
+    "initial_validation": null,
+    "best_sha256": "3fc9c1c1c5ff8ac3a260db2108b7054effa5b779f0f9dc906e6b0b7273ecc193"
+  },
+  "ranks": {
+    "path": "results/vit/iterative_seed1/step_p080_to_p060/ranks.json",
+    "sha256": "7412a05e50bf9a30a0cdb308b02d2dec4e46952f98363dd8c0783a3f1ee55d91"
+  },
+  "input_manifests": [
+    {
+      "path": "configs/vit/p080_grid_seed1/manifest.json",
+      "sha256": "27bcd33a54452a5e181f80bf672f641ec418cafa3e117fe26d631f8c35dee5ea"
+    },
+    {
+      "path": "configs/vit/p060_grid_seed1/manifest.json",
+      "sha256": "3c213022c5e935ea7383f2b863a365a6faa6e66e4b9d34fd21e6d7bbc9e7bd62"
+    },
+    {
+      "path": "configs/vit/p060_stage_d_seed1/manifest.json",
+      "sha256": "2ded2b7870ebdc7cea932deab7a935418cf927d8b93dd8def5c016aeaab09cdc"
+    }
+  ],
+  "experiments": [
+    {
+      "name": "p060_iterative_scratch_seed1",
+      "family": "vit_iterative",
+      "mode": "scratch",
+      "budget": "p060",
+      "width_rule": "erank_per_image",
+      "transfer_method": null,
+      "inner_widths": [
+        282,
+        306,
+        306,
+        300,
+        316,
+        318,
+        314,
+        314,
+        312,
+        302,
+        296,
+        278
+      ],
+      "parameters": 3217542,
+      "macs_per_image": 226030464,
+      "result_dir": "results/vit/iterative_seed1/step_p080_to_p060/p060_iterative_scratch_seed1",
+      "epochs": 160,
+      "config": "configs/vit/iterative_seed1/step_p080_to_p060/p060_iterative_scratch_seed1.json",
+      "config_sha256": "eadf7793b18fdd660674ed7b15a42a4b194d3e5db13f67bacb0f4bf7a0625f42",
+      "initial_checkpoint": null,
+      "initial_sha256": null,
+      "initial_validation": null
+    },
+    {
+      "name": "p060_iterative_finetune_seed1",
+      "family": "vit_iterative",
+      "mode": "finetune",
+      "budget": "p060",
+      "width_rule": "erank_per_image",
+      "transfer_method": "l1",
+      "inner_widths": [
+        282,
+        306,
+        306,
+        300,
+        316,
+        318,
+        314,
+        314,
+        312,
+        302,
+        296,
+        278
+      ],
+      "parameters": 3217542,
+      "macs_per_image": 226030464,
+      "result_dir": "results/vit/iterative_seed1/step_p080_to_p060/p060_iterative_finetune_seed1",
+      "epochs": 30,
+      "config": "configs/vit/iterative_seed1/step_p080_to_p060/p060_iterative_finetune_seed1.json",
+      "config_sha256": "587b120b2d071d4e536ece2a899f7178b1a520ac69ea7c8e0306116a6c59810d",
+      "initial_checkpoint": "results/vit/iterative_seed1/step_p080_to_p060/initializations/l1.pt",
+      "initial_sha256": "9608256f90b72445be55da208ea525f49431ff62339ef33390f90c95d0bbfbdd",
+      "initial_validation": "results/vit/iterative_seed1/step_p080_to_p060/p060_iterative_finetune_seed1_initial_validation.json"
+    }
+  ]
+}

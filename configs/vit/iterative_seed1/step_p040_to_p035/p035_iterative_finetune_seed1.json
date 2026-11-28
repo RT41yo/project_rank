@@ -1,0 +1,58 @@
+{
+  "protocol_id": "vit_cifar10_adamw_v1",
+  "model_spec": {
+    "type": "vit_tiny_cifar",
+    "image_size": 32,
+    "patch_size": 4,
+    "embed_dim": 192,
+    "depth": 12,
+    "num_heads": 3,
+    "num_classes": 10
+  },
+  "seed": 1,
+  "dataset": "cifar10",
+  "data_dir": "data",
+  "output_dir": "results/vit/iterative_seed1/step_p040_to_p035/p035_iterative_finetune_seed1",
+  "num_classes": 10,
+  "val_size": 5000,
+  "batch_size": 128,
+  "num_workers": 4,
+  "epochs": 30,
+  "rank_checkpoint_epochs": [],
+  "optimizer": "adamw",
+  "learning_rate": 2.9999999999999997e-05,
+  "weight_decay": 0.05,
+  "adam_betas": [
+    0.9,
+    0.999
+  ],
+  "adam_eps": 1e-08,
+  "exclude_bias_norm_tokens_from_weight_decay": true,
+  "scheduler": "cosine",
+  "warmup_epochs": 5,
+  "warmup_start_factor": 0.01,
+  "amp": true,
+  "device": "cuda",
+  "inner_widths": [
+    14,
+    14,
+    14,
+    12,
+    14,
+    12,
+    14,
+    14,
+    14,
+    14,
+    14,
+    12
+  ],
+  "resume_from": "results/vit/iterative_seed1/step_p040_to_p035/initializations/l1.pt",
+  "experiment": {
+    "family": "vit_iterative",
+    "mode": "finetune",
+    "budget": "p035",
+    "width_rule": "erank_per_image",
+    "transfer_method": "l1"
+  }
+}

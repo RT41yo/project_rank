@@ -9,7 +9,7 @@ from project_rank.architectures import extend_with_pruning_architectures
 from project_rank.utils import load_json, save_json
 
 
-def read_pruning_scores(data: dict[str, Any]) -> dict[str, list[list[float]]]:
+def read_pruning_scores(data: dict[str, Any], *, depth: int = 9) -> dict[str, list[list[float]]]:
     if data.get("schema_version") != 1:
         raise ValueError("Expected pruning score schema_version=1")
     criteria = data.get("criteria", {})
@@ -19,7 +19,7 @@ def read_pruning_scores(data: dict[str, Any]) -> dict[str, list[list[float]]]:
         if not isinstance(blocks, dict):
             raise ValueError(f"Missing criterion {method!r}")
         result[method] = []
-        for index in range(1, 10):
+        for index in range(1, depth + 1):
             block = blocks.get(f"block{index}")
             if not isinstance(block, dict) or "raw_scores" not in block:
                 raise ValueError(f"Missing raw scores for {method} block{index}")

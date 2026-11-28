@@ -2,8 +2,11 @@ from __future__ import annotations
 
 import argparse
 import csv
+from functools import partial
 from pathlib import Path
 
+from project_rank.architectures import make_pruning_architecture
+from project_rank.build_pruning_architectures import read_pruning_scores
 from project_rank.models.factory import build_model
 from project_rank.models.vit_tiny import ViTTinyCIFAR
 from project_rank.utils import load_json, save_json
@@ -19,9 +22,10 @@ RANK_COLUMNS = {
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Prepare ViT rank/uniform/random profiles without training")
+    parser = argparse.ArgumentParser(description="Prepare ViT width profiles without training")
     parser.add_argument("--config", required=True)
     parser.add_argument("--ranks", required=True)
+    parser.add_argument("--scores", help="Optional raw L1/Taylor score artifact")
     parser.add_argument("--output", required=True)
     parser.add_argument("--target-param-ratios", type=float, nargs="+", default=[.6])
     parser.add_argument("--random-seeds", type=int, nargs="+", default=list(range(1001, 1011)))
@@ -44,6 +48,15 @@ def main() -> None:
     metadata = load_json(metadata_path) if metadata_path.exists() else None
     if metadata and metadata["model_spec"] != spec.to_dict():
         raise ValueError("Rank metadata specification differs from configuration")
+    pruning = {}
+    if args.scores:
+        data = load_json(args.scores)
+        if (not metadata or not data.get("checkpoint")
+                or Path(data["checkpoint"]).resolve() != Path(metadata["checkpoint"]).resolve()
+                or data["samples"] != metadata["samples"]
+                or data["normalization"] != "layer_l2"):
+            raise ValueError("Pruning scores and activation ranks must share checkpoint and validation sample count")
+        pruning = read_pruning_scores(data, depth=spec.depth)
     report = {
         "schema": "vit_mlp_architectures_v1", "protocol_id": config.get("protocol_id"),
         "model_spec": spec.to_dict(), "source_config": args.config, "source_ranks": args.ranks,
@@ -51,8 +64,16 @@ def main() -> None:
         "full_parameters": full,
         "rounding": {"minimum": 4, "erank_multiple": 2, "random_multiple": 2, "uniform_multiple": 1},
         "random_sampler": "uniform_bounded_composition_conditional_on_width_sum",
-        "not_yet_included": ["l1_weight", "taylor", "training_manifest"], "budgets": [],
+        "not_yet_included": [] if pruning else ["l1_weight", "taylor"],
+        "budgets": [],
     }
+    if pruning:
+        report["source_pruning_scores"] = args.scores
+        report["pruning_policy"] = {
+            "score_normalization": "layer_l2", "group_size": 2, "minimum_width": 4,
+            "selection": "lowest normalized score per saved parameter",
+        }
+    count = partial(count_vit_parameters, spec=spec)
     for ratio in args.target_param_ratios:
         if not 0 < ratio <= 1:
             raise ValueError("Parameter ratios must be in (0,1]")
@@ -64,6 +85,9 @@ def main() -> None:
         architectures.append(scaled_vit_architecture(
             spec.default_widths, reference, spec, multiple=1, name="uniform",
         ))
+        architectures.extend(make_pruning_architecture(
+            values, reference, method, base_widths=spec.default_widths, count_parameters=count,
+        ) for method, values in pruning.items())
         profiles, entries = set(), []
         for architecture, seed in [(a, None) for a in architectures] + [
             (random_vit_architecture(reference, seed, spec), seed) for seed in args.random_seeds

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import math
 import random
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass, replace
 
 import numpy as np
@@ -305,6 +305,8 @@ def make_pruning_architecture(
     base_widths: Sequence[int] = DEFAULT_INNER_WIDTHS,
     minimum: int = 4,
     multiple: int = 2,
+    *,
+    count_parameters: Callable[[Sequence[int]], int] = count_resnet20_parameters,
 ) -> Architecture:
     """Build a cost-aware structured-pruning architecture.
 
@@ -330,7 +332,7 @@ def make_pruning_architecture(
     removed = [0] * len(widths)
     path = [widths]
     while any(width > minimum for width in widths):
-        current_parameters = count_resnet20_parameters(widths)
+        current_parameters = count_parameters(widths)
         candidates: list[tuple[float, int, tuple[int, ...]]] = []
         for index, width in enumerate(widths):
             if width - multiple < minimum:
@@ -338,7 +340,7 @@ def make_pruning_architecture(
             candidate = list(widths)
             candidate[index] -= multiple
             candidate_widths = tuple(candidate)
-            saving = current_parameters - count_resnet20_parameters(candidate_widths)
+            saving = current_parameters - count_parameters(candidate_widths)
             start = removed[index]
             group_score = sum(normalized[index][start : start + multiple])
             candidates.append((group_score / saving, index, candidate_widths))
@@ -351,11 +353,11 @@ def make_pruning_architecture(
     best = min(
         path,
         key=lambda item: (
-            abs(count_resnet20_parameters(item) - target_parameters),
-            count_resnet20_parameters(item) > target_parameters,
+            abs(count_parameters(item) - target_parameters),
+            count_parameters(item) > target_parameters,
         ),
     )
-    return Architecture(name, best, count_resnet20_parameters(best))
+    return Architecture(name, best, count_parameters(best))
 
 
 def extend_with_pruning_architectures(
@@ -417,4 +419,3 @@ def extend_with_pruning_architectures(
         updated_budgets.append(budget)
     report["budgets"] = updated_budgets
     return report
-

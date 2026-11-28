@@ -1,0 +1,216 @@
+{
+  "schema": "vit_iterative_validation_v1",
+  "manifest": "configs/vit/iterative_seed1/step_p080_to_p060/manifest.json",
+  "protocol_id": "vit_cifar10_adamw_v1",
+  "train_seed": 1,
+  "source_checkpoint": "results/vit/baseline_adamw_pilot_seed1/best.pt",
+  "source_sha256": "c0a419bd46ba3bdc0321f18f0e3bd2ee426a549b487e3f65fa72f52319098946",
+  "baseline_validation_accuracy": 0.8276,
+  "test_evaluated": false,
+  "experiments": [
+    {
+      "name": "p060_iterative_scratch_seed1",
+      "family": "vit_iterative",
+      "mode": "scratch",
+      "budget": "p060",
+      "width_rule": "erank_per_image",
+      "transfer_method": null,
+      "inner_widths": [
+        282,
+        306,
+        306,
+        300,
+        316,
+        318,
+        314,
+        314,
+        312,
+        302,
+        296,
+        278
+      ],
+      "parameters": 3217542,
+      "macs_per_image": 226030464,
+      "result_dir": "results/vit/iterative_seed1/step_p080_to_p060/p060_iterative_scratch_seed1",
+      "epochs": 160,
+      "config": "configs/vit/iterative_seed1/step_p080_to_p060/p060_iterative_scratch_seed1.json",
+      "config_sha256": "eadf7793b18fdd660674ed7b15a42a4b194d3e5db13f67bacb0f4bf7a0625f42",
+      "initial_checkpoint": null,
+      "initial_sha256": null,
+      "initial_validation": null,
+      "epochs_completed": 160,
+      "best_epoch": 133,
+      "validation_accuracy": 0.8232,
+      "validation_loss": 1.178497988319397,
+      "training_seconds": 599.3544551880368
+    },
+    {
+      "name": "p060_iterative_finetune_seed1",
+      "family": "vit_iterative",
+      "mode": "finetune",
+      "budget": "p060",
+      "width_rule": "erank_per_image",
+      "transfer_method": "l1",
+      "inner_widths": [
+        282,
+        306,
+        306,
+        300,
+        316,
+        318,
+        314,
+        314,
+        312,
+        302,
+        296,
+        278
+      ],
+      "parameters": 3217542,
+      "macs_per_image": 226030464,
+      "result_dir": "results/vit/iterative_seed1/step_p080_to_p060/p060_iterative_finetune_seed1",
+      "epochs": 30,
+      "config": "configs/vit/iterative_seed1/step_p080_to_p060/p060_iterative_finetune_seed1.json",
+      "config_sha256": "587b120b2d071d4e536ece2a899f7178b1a520ac69ea7c8e0306116a6c59810d",
+      "initial_checkpoint": "results/vit/iterative_seed1/step_p080_to_p060/initializations/l1.pt",
+      "initial_sha256": "9608256f90b72445be55da208ea525f49431ff62339ef33390f90c95d0bbfbdd",
+      "initial_validation": {
+        "split": "validation",
+        "loss": 1.8764813573360444,
+        "accuracy": 0.748,
+        "samples": 5000.0,
+        "seconds": 1.3582836919995316
+      },
+      "epochs_completed": 30,
+      "best_epoch": 10,
+      "validation_accuracy": 0.8288,
+      "validation_loss": 1.1226100853919982,
+      "training_seconds": 112.4094911799948
+    }
+  ],
+  "comparisons": [
+    {
+      "variant": "one_shot_scratch",
+      "parameters": 3217542,
+      "macs_per_image": 226030464,
+      "validation_accuracy": 0.8266,
+      "validation_loss": 1.212964192533493,
+      "best_epoch": 136,
+      "epochs": 160,
+      "initial_accuracy": null,
+      "delta_vs_one_shot_scratch_pp": 0.0
+    },
+    {
+      "variant": "iterative_scratch",
+      "parameters": 3217542,
+      "macs_per_image": 226030464,
+      "validation_accuracy": 0.8232,
+      "validation_loss": 1.178497988319397,
+      "best_epoch": 133,
+      "epochs": 160,
+      "initial_accuracy": null,
+      "delta_vs_one_shot_scratch_pp": -0.33999999999999586
+    },
+    {
+      "variant": "iterative_finetune",
+      "parameters": 3217542,
+      "macs_per_image": 226030464,
+      "validation_accuracy": 0.8288,
+      "validation_loss": 1.1226100853919982,
+      "best_epoch": 10,
+      "epochs": 30,
+      "initial_accuracy": 0.748,
+      "delta_vs_one_shot_scratch_pp": 0.21999999999999797
+    }
+  ],
+  "source_budget": "p080",
+  "budget": "p060",
+  "requested_parameters": 3217657,
+  "criterion": "erank_per_image",
+  "parent_scratch": {
+    "name": "p080_erank_per_image_scratch_seed1",
+    "mode": "scratch",
+    "config": "configs/vit/p080_grid_seed1/p080_erank_per_image_scratch_seed1.json",
+    "config_sha256": "502e602f9aa70c7f155677f3e211f68723d73880a196e1236aca73dce41443cb",
+    "result_dir": "results/vit/p080_grid_seed1/p080_erank_per_image_scratch_seed1",
+    "epochs": 160,
+    "inner_widths": [
+      502,
+      538,
+      546,
+      556,
+      562,
+      548,
+      554,
+      550,
+      534,
+      530,
+      518,
+      492
+    ],
+    "parameters": 4290152,
+    "macs_per_image": 295569024,
+    "aliases": [
+      {
+        "method": "erank_per_image",
+        "architecture_seed": null
+      }
+    ],
+    "reused_from_stage_d": false,
+    "initial_checkpoint": null,
+    "initial_validation": null,
+    "best_sha256": "11b7d0fca00253b4df5bf448450d30b40779432c7bc91db29263d35704abcf0c"
+  },
+  "one_shot_scratch": {
+    "name": "p060_erank_per_image_scratch_seed1",
+    "mode": "scratch",
+    "config": "configs/vit/p060_stage_d_seed1/p060_erank_per_image_scratch_seed1.json",
+    "config_sha256": "0407ad16c94fe6e4ff7bcc7d98891441b8dd3df5b1c7d97af1e2bb155139b527",
+    "result_dir": "results/vit/p060_stage_d_seed1/p060_erank_per_image_scratch_seed1",
+    "epochs": 160,
+    "inner_widths": [
+      284,
+      306,
+      310,
+      314,
+      318,
+      310,
+      314,
+      312,
+      302,
+      300,
+      294,
+      280
+    ],
+    "parameters": 3217542,
+    "macs_per_image": 226030464,
+    "aliases": [
+      {
+        "method": "erank_per_image",
+        "architecture_seed": null
+      }
+    ],
+    "reused_from_stage_d": true,
+    "reused_best_sha256": "3fc9c1c1c5ff8ac3a260db2108b7054effa5b779f0f9dc906e6b0b7273ecc193",
+    "initial_checkpoint": null,
+    "initial_validation": null,
+    "best_sha256": "3fc9c1c1c5ff8ac3a260db2108b7054effa5b779f0f9dc906e6b0b7273ecc193"
+  },
+  "inner_widths": [
+    282,
+    306,
+    306,
+    300,
+    316,
+    318,
+    314,
+    314,
+    312,
+    302,
+    296,
+    278
+  ],
+  "ranks": {
+    "path": "results/vit/iterative_seed1/step_p080_to_p060/ranks.json",
+    "sha256": "7412a05e50bf9a30a0cdb308b02d2dec4e46952f98363dd8c0783a3f1ee55d91"
+  }
+}

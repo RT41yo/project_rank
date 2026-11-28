@@ -1,0 +1,7 @@
+budget,method,mask_seed,scratch,initial,best,baseline,parameters,macs_per_image,full_test_accuracy,scratch_test_accuracy,initial_test_accuracy,finetune_test_accuracy,initial_minus_random_mask_pp,finetune_minus_random_mask_pp,finetune_minus_scratch_pp
+p060,l1,,p060_erank_per_image_scratch_seed1:best,p060_l1_finetune_seed1:initial,p060_l1_finetune_seed1:best,full_baseline_scratch_seed1:best,3217542,226030464,0.8172,0.8149,0.6247,0.8073,14.82,0.23,-0.76
+p060,random,2001,p060_erank_per_image_scratch_seed1:best,p060_random_finetune_seed1:initial,p060_random_finetune_seed1:best,full_baseline_scratch_seed1:best,3217542,226030464,0.8172,0.8149,0.4765,0.805,0.0,0.0,-0.99
+p060,erank_subspace,,p060_erank_per_image_scratch_seed1:best,p060_erank_subspace_finetune_seed1:initial,p060_erank_subspace_finetune_seed1:best,full_baseline_scratch_seed1:best,3217542,226030464,0.8172,0.8149,0.7507,0.8108,27.42,0.58,-0.41
+p035,l1,,p035_erank_per_image_scratch_seed1:best,p035_l1_finetune_seed1:initial,p035_l1_finetune_seed1:best,full_baseline_scratch_seed1:best,1876972,139119744,0.8172,0.7611,0.1228,0.7298,3.56,6.64,-3.13
+p035,random,2001,p035_erank_per_image_scratch_seed1:best,p035_random_finetune_seed1:initial,p035_random_finetune_seed1:best,full_baseline_scratch_seed1:best,1876972,139119744,0.8172,0.7611,0.0872,0.6634,0.0,0.0,-9.77
+p035,erank_subspace,,p035_erank_per_image_scratch_seed1:best,p035_erank_subspace_finetune_seed1:initial,p035_erank_subspace_finetune_seed1:best,full_baseline_scratch_seed1:best,1876972,139119744,0.8172,0.7611,0.1578,0.7295,7.06,6.61,-3.16

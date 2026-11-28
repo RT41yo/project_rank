@@ -57,12 +57,14 @@ def benchmark(
     batch_size: int,
     warmup: int,
     iterations: int,
+    *,
+    dtype: torch.dtype = torch.float32,
 ) -> dict[str, float | int | str]:
     model.eval()
     if batch_size < 1 or warmup < 0 or iterations < 1:
         raise ValueError("batch_size/iterations must be positive and warmup non-negative")
     image_size = getattr(getattr(model, "spec", None), "image_size", 32)
-    sample = torch.randn(batch_size, 3, image_size, image_size, device=device)
+    sample = torch.randn(batch_size, 3, image_size, image_size, device=device, dtype=dtype)
     macs = count_macs(model, sample)
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)

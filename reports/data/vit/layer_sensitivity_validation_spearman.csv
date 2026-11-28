@@ -1,0 +1,11 @@
+reduction_ratio,predictor,blocks,spearman_vs_accuracy_drop
+0.25,erank_per_image_ratio,12,-0.48592754249075903
+0.25,erank_pooled_ratio,12,-0.3169092668417994
+0.25,erank_weight_ratio,12,-0.5633942521631989
+0.25,l1_removed_score_fraction,12,0.6126912492274788
+0.25,taylor_removed_score_fraction,12,0.21831527271323958
+0.5,erank_per_image_ratio,12,-0.15789570881006337
+0.5,erank_pooled_ratio,12,0.08771983822781299
+0.5,erank_weight_ratio,12,-0.7508818152300792
+0.5,l1_removed_score_fraction,12,0.6631619770022662
+0.5,taylor_removed_score_fraction,12,0.38596728820237713

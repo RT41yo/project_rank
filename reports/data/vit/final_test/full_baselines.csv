@@ -1,0 +1,4 @@
+train_seed,evaluation,parameters,macs_per_image,test_accuracy,test_loss
+1,full_baseline_scratch_seed1:best,5362762,365107584,0.8172,1.2268564573287963
+2,full_baseline_scratch_seed2:best,5362762,365107584,0.827,1.2264850730895995
+3,full_baseline_scratch_seed3:best,5362762,365107584,0.8218,1.2165115386009215

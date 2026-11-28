@@ -1,0 +1,4 @@
+variant,parameters,macs_per_image,validation_accuracy,validation_loss,best_epoch,epochs,initial_accuracy,delta_vs_one_shot_scratch_pp
+one_shot_scratch,2144932,156491904,0.8094,1.2958511421203613,153,160,,0.0
+iterative_scratch,2144932,156491904,0.8136,1.1974162895202636,145,160,,0.41999999999999815
+iterative_finetune,2144932,156491904,0.8028,0.9491740627288818,26,30,0.4644,-0.660000000000005

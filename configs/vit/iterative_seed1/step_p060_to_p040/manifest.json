@@ -1,0 +1,193 @@
+{
+  "schema": "vit_iterative_step_v1",
+  "result_root": "results/vit/iterative_seed1/step_p060_to_p040",
+  "test_policy": "validation_only",
+  "protocol_id": "vit_cifar10_adamw_v1",
+  "train_seed": 1,
+  "model_spec": {
+    "type": "vit_tiny_cifar",
+    "image_size": 32,
+    "patch_size": 4,
+    "embed_dim": 192,
+    "depth": 12,
+    "num_heads": 3,
+    "num_classes": 10
+  },
+  "source_checkpoint": "results/vit/baseline_adamw_pilot_seed1/best.pt",
+  "source_sha256": "c0a419bd46ba3bdc0321f18f0e3bd2ee426a549b487e3f65fa72f52319098946",
+  "source_validation_accuracy": 0.8276,
+  "calibration_samples": 5000,
+  "source_config": "configs/vit/baseline_adamw_pilot.json",
+  "source_config_sha256": "ae43e658d28147d69ae93c6cdde32e384c53f81c688a4bc3cb334113168acad1",
+  "fine_tune_epochs": 30,
+  "fine_tune_lr_ratio": 0.1,
+  "fine_tune_warmup_epochs": 5,
+  "validation_samples": 5000,
+  "source_budget": "p060",
+  "budget": "p040",
+  "criterion": "erank_per_image",
+  "full_parameters": 5362762,
+  "requested_parameters": 2145105,
+  "inner_widths": [
+    66,
+    72,
+    74,
+    70,
+    74,
+    74,
+    72,
+    74,
+    74,
+    72,
+    70,
+    66
+  ],
+  "parent_scratch": {
+    "name": "p060_iterative_scratch_seed1",
+    "family": "vit_iterative",
+    "mode": "scratch",
+    "budget": "p060",
+    "width_rule": "erank_per_image",
+    "transfer_method": null,
+    "inner_widths": [
+      282,
+      306,
+      306,
+      300,
+      316,
+      318,
+      314,
+      314,
+      312,
+      302,
+      296,
+      278
+    ],
+    "parameters": 3217542,
+    "macs_per_image": 226030464,
+    "result_dir": "results/vit/iterative_seed1/step_p080_to_p060/p060_iterative_scratch_seed1",
+    "epochs": 160,
+    "config": "configs/vit/iterative_seed1/step_p080_to_p060/p060_iterative_scratch_seed1.json",
+    "config_sha256": "eadf7793b18fdd660674ed7b15a42a4b194d3e5db13f67bacb0f4bf7a0625f42",
+    "initial_checkpoint": null,
+    "initial_sha256": null,
+    "initial_validation": null,
+    "best_sha256": "8c70f0b844c0bb45046771e661ab1e5d3c2f99696d526da2f0342c26018182bb"
+  },
+  "one_shot_scratch": {
+    "name": "p040_erank_per_image_scratch_seed1",
+    "mode": "scratch",
+    "config": "configs/vit/p040_grid_seed1/p040_erank_per_image_scratch_seed1.json",
+    "config_sha256": "b749e7ad5c402aab74907d4b49eb2ac7aa4c6948f38b11771029712e27b8983b",
+    "result_dir": "results/vit/p040_grid_seed1/p040_erank_per_image_scratch_seed1",
+    "epochs": 160,
+    "inner_widths": [
+      66,
+      72,
+      72,
+      74,
+      74,
+      74,
+      74,
+      74,
+      72,
+      70,
+      70,
+      66
+    ],
+    "parameters": 2144932,
+    "macs_per_image": 156491904,
+    "aliases": [
+      {
+        "method": "erank_per_image",
+        "architecture_seed": null
+      }
+    ],
+    "reused_from_stage_d": false,
+    "initial_checkpoint": null,
+    "initial_validation": null,
+    "best_sha256": "1576c39bcff07a115fa581a22bd9b9a834b602b7074b1c591daa0d24bae6bae6"
+  },
+  "ranks": {
+    "path": "results/vit/iterative_seed1/step_p060_to_p040/ranks.json",
+    "sha256": "febb860668e4edca57f933fce7bcbca2a4580b98c9ef3e6636abb7a69860d6e8"
+  },
+  "input_manifests": [
+    {
+      "path": "configs/vit/iterative_seed1/step_p080_to_p060/manifest.json",
+      "sha256": "bf82c468f3f748bc824939dcd42fc39fe28481bc8c3e0749c8a115a7f5b4c1bc"
+    },
+    {
+      "path": "configs/vit/p040_grid_seed1/manifest.json",
+      "sha256": "e49f905fdaba98cb50d7609f05c5cc83b07f0d7fe3a7bdeb0228f25220066e87"
+    },
+    {
+      "path": "configs/vit/p060_stage_d_seed1/manifest.json",
+      "sha256": "2ded2b7870ebdc7cea932deab7a935418cf927d8b93dd8def5c016aeaab09cdc"
+    }
+  ],
+  "experiments": [
+    {
+      "name": "p040_iterative_scratch_seed1",
+      "family": "vit_iterative",
+      "mode": "scratch",
+      "budget": "p040",
+      "width_rule": "erank_per_image",
+      "transfer_method": null,
+      "inner_widths": [
+        66,
+        72,
+        74,
+        70,
+        74,
+        74,
+        72,
+        74,
+        74,
+        72,
+        70,
+        66
+      ],
+      "parameters": 2144932,
+      "macs_per_image": 156491904,
+      "result_dir": "results/vit/iterative_seed1/step_p060_to_p040/p040_iterative_scratch_seed1",
+      "epochs": 160,
+      "config": "configs/vit/iterative_seed1/step_p060_to_p040/p040_iterative_scratch_seed1.json",
+      "config_sha256": "a397502e30220baa3024d93b12c016358ea8d7f042ef93dd10ebfc73f8511c53",
+      "initial_checkpoint": null,
+      "initial_sha256": null,
+      "initial_validation": null
+    },
+    {
+      "name": "p040_iterative_finetune_seed1",
+      "family": "vit_iterative",
+      "mode": "finetune",
+      "budget": "p040",
+      "width_rule": "erank_per_image",
+      "transfer_method": "l1",
+      "inner_widths": [
+        66,
+        72,
+        74,
+        70,
+        74,
+        74,
+        72,
+        74,
+        74,
+        72,
+        70,
+        66
+      ],
+      "parameters": 2144932,
+      "macs_per_image": 156491904,
+      "result_dir": "results/vit/iterative_seed1/step_p060_to_p040/p040_iterative_finetune_seed1",
+      "epochs": 30,
+      "config": "configs/vit/iterative_seed1/step_p060_to_p040/p040_iterative_finetune_seed1.json",
+      "config_sha256": "3ae2499d7646428fafc24d1c20150e7da94b68d4b8ddad7c2adddf215f5c352e",
+      "initial_checkpoint": "results/vit/iterative_seed1/step_p060_to_p040/initializations/l1.pt",
+      "initial_sha256": "ba78c1e552a91a7c44cdb0f50defb39ac672848d0c28572b0911e937bac91049",
+      "initial_validation": "results/vit/iterative_seed1/step_p060_to_p040/p040_iterative_finetune_seed1_initial_validation.json"
+    }
+  ]
+}

@@ -18,6 +18,12 @@ from project_rank.utils import load_json, resolve_device, save_json, seed_everyt
 from project_rank.vit_spec import count_vit_macs, count_vit_parameters
 from project_rank.vit_transfer import select_vit_neurons, transfer_vit_neurons
 
+_BOOKKEEPING = {"output_dir", "protocol_id", "inner_widths", "rank_checkpoint_epochs", "experiment"}
+
+
+def training_recipe(config: dict[str, Any]) -> dict[str, Any]:
+    return {key: value for key, value in config.items() if key not in _BOOKKEEPING}
+
 
 def file_sha256(path: str | Path) -> str:
     digest = hashlib.sha256()

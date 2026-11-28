@@ -1,0 +1,559 @@
+{
+  "schema": "vit_scratch_grid_v1",
+  "protocol_id": "vit_cifar10_adamw_v1",
+  "train_seed": 1,
+  "result_root": "results/vit/p070_grid_seed1",
+  "source_checkpoint": "results/vit/baseline_adamw_pilot_seed1/best.pt",
+  "source_sha256": "c0a419bd46ba3bdc0321f18f0e3bd2ee426a549b487e3f65fa72f52319098946",
+  "source_config": "configs/vit/baseline_adamw_pilot.json",
+  "source_config_sha256": "ae43e658d28147d69ae93c6cdde32e384c53f81c688a4bc3cb334113168acad1",
+  "architectures": "reports/data/vit/architectures_p090_p080_p070_p035_grid.json",
+  "architectures_sha256": "b5e247f55b9c33b613e2c38c847298b8e6d5970157ded8e6f55176d1ce02af54",
+  "source_validation_accuracy": 0.8276,
+  "calibration_samples": 5000,
+  "model_spec": {
+    "type": "vit_tiny_cifar",
+    "image_size": 32,
+    "patch_size": 4,
+    "embed_dim": 192,
+    "depth": 12,
+    "num_heads": 3,
+    "num_classes": 10
+  },
+  "budget": "p070",
+  "reference_parameters": 3754232,
+  "full_parameters": 5362762,
+  "full_macs_per_image": 365107584,
+  "logical_points": 16,
+  "test_policy": "validation_only",
+  "experiments": [
+    {
+      "name": "p070_erank_per_image_scratch_seed1",
+      "mode": "scratch",
+      "config": "configs/vit/p070_grid_seed1/p070_erank_per_image_scratch_seed1.json",
+      "config_sha256": "048c47707a3899ad4363673ab438ecfbb3b692ff1feb43cc35f130476cfde1b2",
+      "result_dir": "results/vit/p070_grid_seed1/p070_erank_per_image_scratch_seed1",
+      "epochs": 160,
+      "inner_widths": [
+        394,
+        422,
+        428,
+        436,
+        440,
+        430,
+        434,
+        430,
+        418,
+        414,
+        406,
+        386
+      ],
+      "parameters": 3754232,
+      "macs_per_image": 260824704,
+      "aliases": [
+        {
+          "method": "erank_per_image",
+          "architecture_seed": null
+        }
+      ],
+      "reused_from_stage_d": false,
+      "initial_checkpoint": null,
+      "initial_validation": null
+    },
+    {
+      "name": "p070_erank_pooled_scratch_seed1",
+      "mode": "scratch",
+      "config": "configs/vit/p070_grid_seed1/p070_erank_pooled_scratch_seed1.json",
+      "config_sha256": "904ed2be98f74b9de045d4b6c2d882e9ae2f10dce467249f5a0be92a7e068a02",
+      "result_dir": "results/vit/p070_grid_seed1/p070_erank_pooled_scratch_seed1",
+      "epochs": 160,
+      "inner_widths": [
+        324,
+        442,
+        516,
+        562,
+        564,
+        522,
+        492,
+        404,
+        324,
+        308,
+        280,
+        300
+      ],
+      "parameters": 3754232,
+      "macs_per_image": 260824704,
+      "aliases": [
+        {
+          "method": "erank_pooled",
+          "architecture_seed": null
+        }
+      ],
+      "reused_from_stage_d": false,
+      "initial_checkpoint": null,
+      "initial_validation": null
+    },
+    {
+      "name": "p070_erank_weight_scratch_seed1",
+      "mode": "scratch",
+      "config": "configs/vit/p070_grid_seed1/p070_erank_weight_scratch_seed1.json",
+      "config_sha256": "75356972b0f116bb3a0838326c54edd314661e99f68be7f1d04e4af9db93ee72",
+      "result_dir": "results/vit/p070_grid_seed1/p070_erank_weight_scratch_seed1",
+      "epochs": 160,
+      "inner_widths": [
+        378,
+        392,
+        402,
+        410,
+        418,
+        426,
+        432,
+        438,
+        438,
+        438,
+        436,
+        430
+      ],
+      "parameters": 3754232,
+      "macs_per_image": 260824704,
+      "aliases": [
+        {
+          "method": "erank_weight",
+          "architecture_seed": null
+        }
+      ],
+      "reused_from_stage_d": false,
+      "initial_checkpoint": null,
+      "initial_validation": null
+    },
+    {
+      "name": "p070_l1_weight_scratch_seed1",
+      "mode": "scratch",
+      "config": "configs/vit/p070_grid_seed1/p070_l1_weight_scratch_seed1.json",
+      "config_sha256": "31cc54bebba8f2b2194ead24fc6838c9e2de5f1498c8fb79edabb4bfa8b23bbb",
+      "result_dir": "results/vit/p070_grid_seed1/p070_l1_weight_scratch_seed1",
+      "epochs": 160,
+      "inner_widths": [
+        340,
+        496,
+        550,
+        554,
+        604,
+        574,
+        520,
+        392,
+        288,
+        266,
+        230,
+        224
+      ],
+      "parameters": 3754232,
+      "macs_per_image": 260824704,
+      "aliases": [
+        {
+          "method": "l1_weight",
+          "architecture_seed": null
+        }
+      ],
+      "reused_from_stage_d": false,
+      "initial_checkpoint": null,
+      "initial_validation": null
+    },
+    {
+      "name": "p070_taylor_scratch_seed1",
+      "mode": "scratch",
+      "config": "configs/vit/p070_grid_seed1/p070_taylor_scratch_seed1.json",
+      "config_sha256": "083df20fd5a4c04fa848ac2d5aba783d0884b3f825abdb7cebf5c626659bc95f",
+      "result_dir": "results/vit/p070_grid_seed1/p070_taylor_scratch_seed1",
+      "epochs": 160,
+      "inner_widths": [
+        222,
+        382,
+        652,
+        686,
+        672,
+        572,
+        502,
+        374,
+        276,
+        258,
+        224,
+        218
+      ],
+      "parameters": 3754232,
+      "macs_per_image": 260824704,
+      "aliases": [
+        {
+          "method": "taylor",
+          "architecture_seed": null
+        }
+      ],
+      "reused_from_stage_d": false,
+      "initial_checkpoint": null,
+      "initial_validation": null
+    },
+    {
+      "name": "p070_uniform_scratch_seed1",
+      "mode": "scratch",
+      "config": "configs/vit/p070_grid_seed1/p070_uniform_scratch_seed1.json",
+      "config_sha256": "b59610e35c485b9c287d34aef7fff7f112191e0967a2ca38d4a047f844df6eb5",
+      "result_dir": "results/vit/p070_grid_seed1/p070_uniform_scratch_seed1",
+      "epochs": 160,
+      "inner_widths": [
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420,
+        420
+      ],
+      "parameters": 3755002,
+      "macs_per_image": 260874624,
+      "aliases": [
+        {
+          "method": "uniform",
+          "architecture_seed": null
+        }
+      ],
+      "reused_from_stage_d": false,
+      "initial_checkpoint": null,
+      "initial_validation": null
+    },
+    {
+      "name": "p070_random_arch1001_scratch_seed1",
+      "mode": "scratch",
+      "config": "configs/vit/p070_grid_seed1/p070_random_arch1001_scratch_seed1.json",
+      "config_sha256": "4ef9e180ff224895c6f9790b4afac62bb89a7ad98d9e59af38ee6c961311c7ec",
+      "result_dir": "results/vit/p070_grid_seed1/p070_random_arch1001_scratch_seed1",
+      "epochs": 160,
+      "inner_widths": [
+        72,
+        258,
+        252,
+        520,
+        296,
+        716,
+        760,
+        234,
+        652,
+        90,
+        434,
+        754
+      ],
+      "parameters": 3754232,
+      "macs_per_image": 260824704,
+      "aliases": [
+        {
+          "method": "random",
+          "architecture_seed": 1001
+        }
+      ],
+      "reused_from_stage_d": false,
+      "initial_checkpoint": null,
+      "initial_validation": null
+    },
+    {
+      "name": "p070_random_arch1002_scratch_seed1",
+      "mode": "scratch",
+      "config": "configs/vit/p070_grid_seed1/p070_random_arch1002_scratch_seed1.json",
+      "config_sha256": "b865d2afe16859628088c2318d9215b002217a8a5408bc0981dd3c0a1c849257",
+      "result_dir": "results/vit/p070_grid_seed1/p070_random_arch1002_scratch_seed1",
+      "epochs": 160,
+      "inner_widths": [
+        410,
+        224,
+        554,
+        760,
+        154,
+        612,
+        366,
+        226,
+        650,
+        34,
+        568,
+        480
+      ],
+      "parameters": 3754232,
+      "macs_per_image": 260824704,
+      "aliases": [
+        {
+          "method": "random",
+          "architecture_seed": 1002
+        }
+      ],
+      "reused_from_stage_d": false,
+      "initial_checkpoint": null,
+      "initial_validation": null
+    },
+    {
+      "name": "p070_random_arch1003_scratch_seed1",
+      "mode": "scratch",
+      "config": "configs/vit/p070_grid_seed1/p070_random_arch1003_scratch_seed1.json",
+      "config_sha256": "20396f9e0a5cf2d0ffa08038d5c204453aaea86b63e126416696f8fa36963351",
+      "result_dir": "results/vit/p070_grid_seed1/p070_random_arch1003_scratch_seed1",
+      "epochs": 160,
+      "inner_widths": [
+        360,
+        616,
+        390,
+        522,
+        690,
+        92,
+        452,
+        468,
+        684,
+        26,
+        662,
+        76
+      ],
+      "parameters": 3754232,
+      "macs_per_image": 260824704,
+      "aliases": [
+        {
+          "method": "random",
+          "architecture_seed": 1003
+        }
+      ],
+      "reused_from_stage_d": false,
+      "initial_checkpoint": null,
+      "initial_validation": null
+    },
+    {
+      "name": "p070_random_arch1004_scratch_seed1",
+      "mode": "scratch",
+      "config": "configs/vit/p070_grid_seed1/p070_random_arch1004_scratch_seed1.json",
+      "config_sha256": "709e9319e136b4dba821924db4817e9d79e4ecfd08c78b8aa27d9949566614fd",
+      "result_dir": "results/vit/p070_grid_seed1/p070_random_arch1004_scratch_seed1",
+      "epochs": 160,
+      "inner_widths": [
+        502,
+        606,
+        526,
+        750,
+        634,
+        246,
+        466,
+        478,
+        6,
+        104,
+        30,
+        690
+      ],
+      "parameters": 3754232,
+      "macs_per_image": 260824704,
+      "aliases": [
+        {
+          "method": "random",
+          "architecture_seed": 1004
+        }
+      ],
+      "reused_from_stage_d": false,
+      "initial_checkpoint": null,
+      "initial_validation": null
+    },
+    {
+      "name": "p070_random_arch1005_scratch_seed1",
+      "mode": "scratch",
+      "config": "configs/vit/p070_grid_seed1/p070_random_arch1005_scratch_seed1.json",
+      "config_sha256": "a6ed4b49eac02fea2a14570ab1d8cbb3591c863d7762e3beaadc41400e77c70e",
+      "result_dir": "results/vit/p070_grid_seed1/p070_random_arch1005_scratch_seed1",
+      "epochs": 160,
+      "inner_widths": [
+        766,
+        440,
+        452,
+        712,
+        382,
+        352,
+        740,
+        612,
+        204,
+        20,
+        156,
+        202
+      ],
+      "parameters": 3754232,
+      "macs_per_image": 260824704,
+      "aliases": [
+        {
+          "method": "random",
+          "architecture_seed": 1005
+        }
+      ],
+      "reused_from_stage_d": false,
+      "initial_checkpoint": null,
+      "initial_validation": null
+    },
+    {
+      "name": "p070_random_arch1006_scratch_seed1",
+      "mode": "scratch",
+      "config": "configs/vit/p070_grid_seed1/p070_random_arch1006_scratch_seed1.json",
+      "config_sha256": "8c3a334d9816686cc58d80ad6757b47f70964d6f14d7fa1cc58a35a3f26bf320",
+      "result_dir": "results/vit/p070_grid_seed1/p070_random_arch1006_scratch_seed1",
+      "epochs": 160,
+      "inner_widths": [
+        244,
+        362,
+        424,
+        334,
+        154,
+        562,
+        532,
+        546,
+        398,
+        58,
+        660,
+        764
+      ],
+      "parameters": 3754232,
+      "macs_per_image": 260824704,
+      "aliases": [
+        {
+          "method": "random",
+          "architecture_seed": 1006
+        }
+      ],
+      "reused_from_stage_d": false,
+      "initial_checkpoint": null,
+      "initial_validation": null
+    },
+    {
+      "name": "p070_random_arch1007_scratch_seed1",
+      "mode": "scratch",
+      "config": "configs/vit/p070_grid_seed1/p070_random_arch1007_scratch_seed1.json",
+      "config_sha256": "fad1f4cf518b2769600de777ddfce879e252339f1afac91b8db2b875fb3b9c5f",
+      "result_dir": "results/vit/p070_grid_seed1/p070_random_arch1007_scratch_seed1",
+      "epochs": 160,
+      "inner_widths": [
+        694,
+        206,
+        628,
+        206,
+        458,
+        84,
+        314,
+        396,
+        652,
+        654,
+        294,
+        452
+      ],
+      "parameters": 3754232,
+      "macs_per_image": 260824704,
+      "aliases": [
+        {
+          "method": "random",
+          "architecture_seed": 1007
+        }
+      ],
+      "reused_from_stage_d": false,
+      "initial_checkpoint": null,
+      "initial_validation": null
+    },
+    {
+      "name": "p070_random_arch1008_scratch_seed1",
+      "mode": "scratch",
+      "config": "configs/vit/p070_grid_seed1/p070_random_arch1008_scratch_seed1.json",
+      "config_sha256": "edac7d97a6fc79743b0eec126cab80f35397518662e038201fb3e85efe9dbbc2",
+      "result_dir": "results/vit/p070_grid_seed1/p070_random_arch1008_scratch_seed1",
+      "epochs": 160,
+      "inner_widths": [
+        96,
+        762,
+        706,
+        732,
+        456,
+        698,
+        694,
+        126,
+        152,
+        108,
+        252,
+        256
+      ],
+      "parameters": 3754232,
+      "macs_per_image": 260824704,
+      "aliases": [
+        {
+          "method": "random",
+          "architecture_seed": 1008
+        }
+      ],
+      "reused_from_stage_d": false,
+      "initial_checkpoint": null,
+      "initial_validation": null
+    },
+    {
+      "name": "p070_random_arch1009_scratch_seed1",
+      "mode": "scratch",
+      "config": "configs/vit/p070_grid_seed1/p070_random_arch1009_scratch_seed1.json",
+      "config_sha256": "a04c7f483b68ce04c982fda5223eaa6a7eb6abb502121750980d838b50bab359",
+      "result_dir": "results/vit/p070_grid_seed1/p070_random_arch1009_scratch_seed1",
+      "epochs": 160,
+      "inner_widths": [
+        462,
+        242,
+        298,
+        196,
+        450,
+        668,
+        682,
+        168,
+        542,
+        736,
+        104,
+        490
+      ],
+      "parameters": 3754232,
+      "macs_per_image": 260824704,
+      "aliases": [
+        {
+          "method": "random",
+          "architecture_seed": 1009
+        }
+      ],
+      "reused_from_stage_d": false,
+      "initial_checkpoint": null,
+      "initial_validation": null
+    },
+    {
+      "name": "p070_random_arch1010_scratch_seed1",
+      "mode": "scratch",
+      "config": "configs/vit/p070_grid_seed1/p070_random_arch1010_scratch_seed1.json",
+      "config_sha256": "1876ea576d8112776d0d6a681642d38513a656c2f554dd8abd1ce11c2d5b0551",
+      "result_dir": "results/vit/p070_grid_seed1/p070_random_arch1010_scratch_seed1",
+      "epochs": 160,
+      "inner_widths": [
+        734,
+        572,
+        322,
+        152,
+        696,
+        116,
+        560,
+        492,
+        190,
+        390,
+        534,
+        280
+      ],
+      "parameters": 3754232,
+      "macs_per_image": 260824704,
+      "aliases": [
+        {
+          "method": "random",
+          "architecture_seed": 1010
+        }
+      ],
+      "reused_from_stage_d": false,
+      "initial_checkpoint": null,
+      "initial_validation": null
+    }
+  ]
+}

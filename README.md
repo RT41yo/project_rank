@@ -5,12 +5,12 @@
 классическим критериям прунинга и контрольным способам распределения бюджета.
 Исследование выполнено в двух независимых экспериментальных частях:
 
-- **ResNet-20 / CIFAR-10** — часть Романа;
-- **ViT-Tiny / CIFAR-10** — часть Алексея.
+- **ResNet-20 / CIFAR-10**;
+- **ViT-Tiny / CIFAR-10**.
 
-## Где находится код
+## Кодовая база
 
-Ветка `main` предназначена для комиссии и содержит только два общих документа:
+Ветка `main` предназначена содержит только два общих документа исследования:
 этот файл с навигацией и инструкциями и [`REPORT.md`](REPORT.md) с методикой,
 результатами, графиками и выводами.
 
@@ -32,10 +32,6 @@ git switch roman_feature   # эксперименты ResNet-20
 git switch alexey_feature  # эксперименты ViT-Tiny
 ```
 
-Ниже приведено полное описание инфраструктуры и воспроизведения части
-ResNet-20. Раздел ViT-Tiny оставлен в виде подготовленной структуры, которую
-Алексей дополнит окончательными командами и пояснениями из своей ветки.
-
 ---
 
 # Часть I. ResNet-20 / CIFAR-10
@@ -53,7 +49,7 @@ ResNet-20. Раздел ViT-Tiny оставлен в виде подготовл
 - повторные обучения для оценки разброса;
 - анализ чувствительности отдельных блоков;
 - сравнение способов переноса каналов;
-- итеративный поиск `p080 → p060 → p040 → p030` с повторным расчётом
+- итеративный поиск `p080 → p060 → p040 → p030` с повторным расчетом
   Effective Rank.
 
 README содержит только описание инфраструктуры и порядок воспроизведения.
@@ -72,8 +68,8 @@ README содержит только описание инфраструктур
 | Оперативная память | 64 ГБ |
 | Накопитель | NVMe SSD |
 
-GPU используется для обучения, сбора активаций, расчёта `taylor`, переноса
-каналов и оценки моделей. Подсчёт параметров и MACs выполняется по архитектуре
+GPU используется для обучения, сбора активаций, расчета `taylor`, переноса
+каналов и оценки моделей. Подсчет параметров и MACs выполняется по архитектуре
 и не требует checkpoint или GPU.
 
 ### Программное окружение основного запуска
@@ -104,11 +100,11 @@ project_rank/
 │   ├── generated_v3/                 дополнительные повторы p060
 │   ├── generated_v4/                 одношаговая сетка p090–p030
 │   ├── repeats/                      повторы baseline и p060
-│   ├── channel_transfer_seed1/       создаётся для переноса каналов
+│   ├── channel_transfer_seed1/       создается для переноса каналов
 │   └── iterative_erank_seed1/        три шага итеративного поиска
 ├── reports/
 │   ├── REPORT.md                     результаты и выводы
-│   ├── data/                         проверенные данные для отчёта
+│   ├── data/                         проверенные данные для отчета
 │   └── figures/                      воспроизводимые графики
 ├── results/
 │   ├── rank_analysis_seed1/          ERank, критерии и архитектуры
@@ -126,7 +122,7 @@ project_rank/
 
 Каталоги `.git/`, `.venv/`, `data/`, локальные checkpoint `*.pt` и кэши не
 должны попадать в Git или ZIP-snapshot. В репозитории сохраняются код,
-конфигурации, отчёт, графики и небольшие итоговые JSON/CSV.
+конфигурации, отчет, графики и небольшие итоговые JSON/CSV.
 
 ## 3. Подготовка окружения
 
@@ -166,10 +162,7 @@ Smoke-проверка использует синтетические данн�
 
 ## 4. Данные и общий протокол обучения
 
-CIFAR-10 автоматически загружается в каталог `data/`. Официальные 50 000
-обучающих изображений делятся на 45 000 для обучения и 5 000 для проверки.
-Официальные 10 000 тестовых изображений используются только после обучения и
-выбора лучшей эпохи.
+CIFAR-10 автоматически загружается в каталог `data/`. 50 000 обучающих изображений делятся на 45 000 (train) и 5 000 (val). 10 000 тестовых изображений используются только после обучения и выбора лучшей эпохи (test).
 
 | Параметр | Значение |
 |---|---:|
@@ -180,7 +173,7 @@ CIFAR-10 автоматически загружается в каталог `da
 | Momentum | 0,9 |
 | Weight decay | 0,0005 |
 | План `learning rate` | CosineAnnealing |
-| AMP | включён на CUDA |
+| AMP | включен на CUDA |
 | Выбор checkpoint | максимум `validation accuracy` |
 
 Основной протокол зафиксирован в `configs/baseline.json` и
@@ -195,9 +188,9 @@ CIFAR-10 автоматически загружается в каталог `da
 python -m project_rank.train --config configs/baseline.json
 ```
 
-Checkpoint создаётся в `results/baseline_seed1/best.pt`.
+Checkpoint создается в `results/baseline_seed1/best.pt`.
 
-### Шаг 2. Расчёт Effective Rank
+### Шаг 2. Расчет Effective Rank
 
 ```bash
 python -m project_rank.analyze \
@@ -212,7 +205,7 @@ python -m project_rank.analyze \
 Команда сохраняет ранги, оценки и базовые варианты архитектур в
 `results/rank_analysis_seed1/`.
 
-### Шаг 3. Расчёт `l1_weight` и `taylor`
+### Шаг 3. Расчет `l1_weight` и `taylor`
 
 ```bash
 python -m project_rank.pruning_criteria \
@@ -257,7 +250,7 @@ python -m project_rank.prepare_grid_experiments \
     1001 1002 1003 1004 1005 1006 1007 1008 1009 1010
 ```
 
-Команда создаёт конфигурации, `manifest.json`, `train_commands.txt` и
+Команда создает конфигурации, `manifest.json`, `train_commands.txt` и
 `test_commands.txt`. Совпадающие архитектуры отмечаются как `aliases` и не
 обучаются повторно.
 
@@ -271,7 +264,7 @@ bash configs/generated_v4/train_commands.txt \
 ```
 
 Команды выполняются последовательно и останавливаются при первой ошибке.
-Повторный запуск шага 5 обновляет manifest и пропускает уже завершённые
+Повторный запуск шага 5 обновляет manifest и пропускает уже завершенные
 обучения.
 
 ### Шаг 7. Оценка на тестовой выборке
@@ -283,15 +276,15 @@ bash configs/generated_v4/test_commands.txt \
   2>&1 | tee results/grid_v4_test.log
 ```
 
-Для каждого физического запуска создаётся `results/<ИМЯ_ЗАПУСКА>/test.json`
+Для каждого физического запуска создается `results/<ИМЯ_ЗАПУСКА>/test.json`
 с оценкой на 10 000 тестовых изображениях.
 
 ## 6. Сравнение scratch и fine-tune на `p080` и `p060`
 
 Этот эксперимент использует одинаковые архитектуры в двух режимах:
 
-- `scratch` — обучение со случайной инициализации;
-- `finetune` — 30 эпох после L1-переноса каналов из полной модели.
+- `scratch` - обучение со случайной инициализации;
+- `finetune` - 30 эпох после L1-переноса каналов из полной модели.
 
 Подготовка конфигураций и начальных checkpoint:
 
@@ -515,10 +508,10 @@ bash configs/iterative_erank_seed1/step_p040_to_p030/test_commands.sh
 
 Для каждого перехода сохраняются:
 
-- `manifest.json` — исходные и рассчитанные ширины и бюджет параметров;
-- `ranks.csv` — повторно рассчитанный Effective Rank;
-- `finetune_l1/test.json` — итог ветки переноса и fine-tune;
-- `scratch/test.json` — итог обучения той же архитектуры с нуля.
+- `manifest.json` - исходные и рассчитанные ширины и бюджет параметров;
+- `ranks.csv` - повторно рассчитанный Effective Rank;
+- `finetune_l1/test.json` - итог ветки переноса и fine-tune;
+- `scratch/test.json` - итог обучения той же архитектуры с нуля.
 
 Подробности приведены в
 [`V14_ITERATIVE_ERANK_RUNBOOK.md`](V14_ITERATIVE_ERANK_RUNBOOK.md).
@@ -589,7 +582,7 @@ python -m project_rank.grid_analysis \
   --report-data reports/data/grid_results_v09.json
 ```
 
-Команда создаёт `summary.json`, `method_points.csv`, `summary.md` и набор
+Команда создает `summary.json`, `method_points.csv`, `summary.md` и набор
 данных для графиков одношаговой сетки.
 
 Дополнительная сводка ранних scratch/fine-tune и benchmark-запусков:
@@ -612,10 +605,10 @@ python -m project_rank.plot_grid_results \
   --output-dir reports/figures
 ```
 
-`reports/data/final_results.json` — проверенная объединённая сводка
+`reports/data/final_results.json` - проверенная объединенная сводка
 дополнительных экспериментов. Если эксперименты повторяются с другими seed или
 гиперпараметрами, этот файл следует обновить соответствующими итоговыми
-JSON/CSV перед перестроением графиков отчёта.
+JSON/CSV перед перестроением графиков отчета.
 
 ## 13. Финальная проверка воспроизводимости
 
@@ -665,10 +658,10 @@ git diff --cached --name-only \
 [`alexey_feature`](https://github.com/RT41yo/project_rank/tree/alexey_feature).
 В текущей версии ветки уже выделены следующие основные документы:
 
-- [`VIT_EXPERIMENT_PLAN.md`](https://github.com/RT41yo/project_rank/blob/alexey_feature/VIT_EXPERIMENT_PLAN.md) — постановка и план экспериментов;
-- [`VIT_RUNBOOK.md`](https://github.com/RT41yo/project_rank/blob/alexey_feature/VIT_RUNBOOK.md) — команды запуска;
-- [`reports/VIT_REPORT.md`](https://github.com/RT41yo/project_rank/blob/alexey_feature/reports/VIT_REPORT.md) — результаты и интерпретация;
-- [`reports/figures/vit`](https://github.com/RT41yo/project_rank/tree/alexey_feature/reports/figures/vit) — графики части ViT.
+- [`VIT_EXPERIMENT_PLAN.md`](https://github.com/RT41yo/project_rank/blob/alexey_feature/VIT_EXPERIMENT_PLAN.md) - постановка и план экспериментов;
+- [`VIT_RUNBOOK.md`](https://github.com/RT41yo/project_rank/blob/alexey_feature/VIT_RUNBOOK.md) - команды запуска;
+- [`reports/VIT_REPORT.md`](https://github.com/RT41yo/project_rank/blob/alexey_feature/reports/VIT_REPORT.md) - результаты и интерпретация;
+- [`reports/figures/vit`](https://github.com/RT41yo/project_rank/tree/alexey_feature/reports/figures/vit) - графики части ViT.
 
 > **Для дополнения Алексеем перед финальной сдачей:** перенести сюда краткое
 > описание окружения, точные команды установки и последовательность полного
@@ -681,7 +674,7 @@ git diff --cached --name-only \
 2. подготовка Python-окружения и зависимостей;
 3. подготовка CIFAR-10 и проверочный запуск;
 4. обучение полной ViT-Tiny;
-5. расчёт вариантов Effective Rank, `L1` и `Taylor`;
+5. расчет вариантов Effective Rank, `L1` и `Taylor`;
 6. построение и обучение сетки бюджетов;
 7. повторные обучения, перенос масок и итеративный поиск;
 8. сбор сводок, построение графиков и финальная проверка артефактов.

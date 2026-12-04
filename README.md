@@ -654,27 +654,118 @@ git diff --cached --name-only \
 
 # Часть II. ViT-Tiny / CIFAR-10
 
+В этой части проверяется, помогает ли Effective Rank распределять ширины MLP
+между двенадцатью блоками ViT-Tiny. При одинаковом бюджете параметров три
+варианта ERank сравниваются с `L1`, `Taylor`, равномерным и случайными
+профилями. Отдельно проверяются перенос конкретных нейронов при фиксированных
+ширинах, обучение с нуля против дообучения и итеративный пересчёт рангов.
+Методика, численные результаты и выводы приведены в [`REPORT.md`](REPORT.md).
+
 Код и экспериментальные артефакты этой части находятся в ветке
 [`alexey_feature`](https://github.com/RT41yo/project_rank/tree/alexey_feature).
-В текущей версии ветки уже выделены следующие основные документы:
 
-- [`VIT_EXPERIMENT_PLAN.md`](https://github.com/RT41yo/project_rank/blob/alexey_feature/VIT_EXPERIMENT_PLAN.md) - постановка и план экспериментов;
-- [`VIT_RUNBOOK.md`](https://github.com/RT41yo/project_rank/blob/alexey_feature/VIT_RUNBOOK.md) - команды запуска;
-- [`reports/VIT_REPORT.md`](https://github.com/RT41yo/project_rank/blob/alexey_feature/reports/VIT_REPORT.md) - результаты и интерпретация;
-- [`reports/figures/vit`](https://github.com/RT41yo/project_rank/tree/alexey_feature/reports/figures/vit) - графики части ViT.
+| Где смотреть | Содержание |
+|---|---|
+| [`VIT_RUNBOOK.md`](https://github.com/RT41yo/project_rank/blob/alexey_feature/VIT_RUNBOOK.md) | Полные команды запуска по этапам, включая подготовку очередей и ограничения по памяти |
+| [`VIT_EXPERIMENT_PLAN.md`](https://github.com/RT41yo/project_rank/blob/alexey_feature/VIT_EXPERIMENT_PLAN.md) | План и журнал экспериментов |
+| [`configs/vit/`](https://github.com/RT41yo/project_rank/tree/alexey_feature/configs/vit) | Конфигурации и манифесты запусков |
+| [`reports/VIT_REPORT.md`](https://github.com/RT41yo/project_rank/blob/alexey_feature/reports/VIT_REPORT.md) | Подробный отчёт и журнал validation-экспериментов |
+| [`reports/data/vit/final_test/`](https://github.com/RT41yo/project_rank/tree/alexey_feature/reports/data/vit/final_test) | Итоговые JSON и CSV по официальной тестовой выборке |
+| [`reports/figures/vit/`](https://github.com/RT41yo/project_rank/tree/alexey_feature/reports/figures/vit) | Готовые графики |
 
-> **Для дополнения Алексеем перед финальной сдачей:** перенести сюда краткое
-> описание окружения, точные команды установки и последовательность полного
-> воспроизведения ViT-экспериментов. README не должен содержать численные
-> результаты: они остаются в общем `REPORT.md`.
+### Окружение и проверка запуска
 
-Рекомендуемая структура дополнения:
+Проверенное окружение ViT: NVIDIA GeForce RTX 5070 Ti, Linux x86-64,
+Python 3.12.3, PyTorch 2.15.0+cu132, torchvision 0.29.2+cu132,
+NumPy 2.5.4 и CUDA runtime 13.2. Для длительных запусков нужен PyTorch
+с поддержкой CUDA на используемой видеокарте. Проверку на синтетических
+данных и построение графиков из готовых сводок можно выполнить на CPU.
 
-1. аппаратное и программное окружение;
-2. подготовка Python-окружения и зависимостей;
-3. подготовка CIFAR-10 и проверочный запуск;
-4. обучение полной ViT-Tiny;
-5. расчет вариантов Effective Rank, `L1` и `Taylor`;
-6. построение и обучение сетки бюджетов;
-7. повторные обучения, перенос масок и итеративный поиск;
-8. сбор сводок, построение графиков и финальная проверка артефактов.
+Все команды выполняются из корня ветки `alexey_feature`. Если её рабочей копии
+ещё нет:
+
+```bash
+git clone --branch alexey_feature https://github.com/RT41yo/project_rank.git project-rank-vit
+cd project-rank-vit
+```
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[dev]'
+python -m project_rank.check_environment
+OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 python -m pytest -q
+python -m project_rank.train --config configs/vit/smoke.json
+python -m project_rank.evaluate \
+  --config configs/vit/smoke.json \
+  --checkpoint results/vit/smoke/best.pt \
+  --split validation \
+  --output results/vit/smoke/validation.json
+```
+
+Smoke-запуск использует синтетические данные. При первом запуске с реальными
+данными CIFAR-10 загружается автоматически в `data/`. Локальные веса, логи и
+промежуточные артефакты сохраняются в `results/vit/`. Перенос весов и
+пересчёт рангов используют чекпоинты, полученные при обучении: файлы `*.pt`
+в репозитории не хранятся.
+
+### Порядок полного воспроизведения
+
+1. **Обучить полную ViT-Tiny** по основному рецепту AdamW. Предварительный
+   SGD-запуск описан отдельно в runbook.
+
+   ```bash
+   python -m project_rank.train --config configs/vit/baseline_adamw_pilot.json
+   ```
+
+2. **Рассчитать критерии** по 5 000 validation-изображений с использованием
+   лучшего чекпоинта полной модели.
+
+   ```bash
+   python -m project_rank.analyze \
+     --config configs/vit/baseline_adamw_pilot.json \
+     --checkpoint results/vit/baseline_adamw_pilot_seed1/best.pt \
+     --output-dir results/vit/rank_analysis_adamw_pilot_seed1 \
+     --max-samples 5000 --ranks-only
+   python -m project_rank.pruning_criteria \
+     --config configs/vit/baseline_adamw_pilot.json \
+     --checkpoint results/vit/baseline_adamw_pilot_seed1/best.pt \
+     --output results/vit/rank_analysis_adamw_pilot_seed1/pruning_scores.json \
+     --max-samples 5000
+   ```
+
+3. **Собрать и обучить одношаговую сетку** бюджетов `p090`, `p080`, `p070`,
+   `p060`, `p050`, `p040`, `p035`. Сначала подготовить и выполнить пилотную
+   серию `p060` (`prepare_vit_p060`): её манифест служит входом для
+   подготовки сетки. Далее в runbook приведены команды
+   `build_vit_architectures` и `prepare_vit_grid` для построения профилей и
+   подготовки конфигураций, а также запуск `run_vit_study` и очередей
+   `run_vit_guarded` по манифестам `configs/vit/p*_grid_seed1/manifest.json`.
+   Опубликованные манифесты ссылаются на SHA-256 исходных весов. При новом
+   обучении следуйте тем же этапам, создавая манифесты с хешами своих весов
+   в отдельных каталогах.
+4. **Выполнить дополнительные серии** по runbook: повторы `p060` и `p050`,
+   сравнение scratch и L1 fine-tune на `p080` и `p060`, перенос трёх масок при
+   фиксированных ширинах `p060` и `p035`, итеративную цепочку
+   `p080 → p060 → p040 → p035`. Там же приведены команды диагностики
+   чувствительности блоков, динамики рангов и замеров инференса.
+5. **Зафиксировать список оценок и провести финальный прогон.** Для
+   исходных артефактов `python -m project_rank.prepare_vit_final_test --verify`
+   сверяет чекпоинты с манифестом `configs/vit/final_test/manifest.json`.
+   Для нового обучения укажите свой `--config-root` и новый файл `--output`.
+   Прогон и сбор сводки описаны в разделе «Финальный прогон и воспроизведение
+   сводки» runbook. Официальная тестовая выборка используется только после
+   фиксации архитектур, чекпоинтов и сравниваемых вариантов.
+
+### Проверка опубликованных артефактов
+
+Для просмотра результатов достаточно опубликованных JSON/CSV и графиков.
+Графики повторов, переноса, итераций и ускорения можно заново построить из
+итогового `summary.json` без весов, GPU и повторной оценки на test:
+
+```bash
+test -s configs/vit/final_test/manifest.json &&
+test -s reports/data/vit/final_test/evaluations.csv &&
+test -s reports/data/vit/final_test/summary.json &&
+python -m project_rank.plot_vit_presentation
+```
